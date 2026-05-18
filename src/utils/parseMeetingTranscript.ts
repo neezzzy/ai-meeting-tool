@@ -50,10 +50,15 @@ function sentenceContainsPersonName(sentence: string): boolean {
   return /\b[A-Z][a-z]+\b/.test(sentence) && /\b(will|should|must|needs? to)\b/i.test(sentence)
 }
 
-function extractFromSentences(sentences: string[], patterns: RegExp[], extraFilter?: (s: string) => boolean): string[] {
+function extractFromSentences(sentences: string[], patterns: RegExp[]): string[] {
   return sentences
     .filter(sentence => matchesKeyword(sentence, patterns))
-    .filter(sentence => !(extraFilter && extraFilter(sentence)))
+}
+
+function extractActionItems(sentences: string[]): string[] {
+  return sentences
+    .filter(sentence => matchesKeyword(sentence, ACTION_ITEM_KEYWORDS) || sentenceContainsPersonName(sentence))
+    .filter(sentence => !sentence.trimEnd().endsWith('?'))
 }
 
 export function parseMeetingTranscript(raw: string): ParsedMeeting {
@@ -76,7 +81,7 @@ export function parseMeetingTranscript(raw: string): ParsedMeeting {
       : [`The transcript was returned as empty content; no meaningful summary could be generated.`]
   }
 
-  const actionItems = extractFromSentences(sentences, ACTION_ITEM_KEYWORDS, sentenceContainsPersonName)
+  const actionItems = extractActionItems(sentences)
     .slice(0, 10)
 
   const decisions = extractFromSentences(sentences, DECISION_KEYWORDS)

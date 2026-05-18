@@ -61,15 +61,11 @@ npm run build
 
 After `npm run dev`, open the URL printed in the terminal (typically `http://localhost:5173`).
 
-## Screenshots
-
-> Place screenshots in `docs/screenshots/` and update the links below.
+## Screenshot
 
 | Screen | Description |
 |---|---|
-| `docs/screenshots/hero.png` | Loading state with sample transcript |
-| `docs/screenshots/analysis.png` | Full analysis output with all five sections |
-| `docs/screenshots/mobile.png` | Responsive layout on a narrow viewport |
+| `docs/screenshots/hero.png` | Real app capture with the sample transcript analyzed |
 
 ## How Parsing Works
 
